@@ -1,0 +1,9 @@
+{
+  "name": "AccessibleAutoAwakening",
+  "version_number": "0.1.0",
+  "website_url": "https://github.com/sneedleman/Wucklemods",
+  "description": "Keeps the Autotomous Awakening eye visible around the crosshair while you have the perk. Visual only.",
+  "dependencies": [
+    "BepInEx-BepInExPack-5.4.2305"
+  ]
+}
