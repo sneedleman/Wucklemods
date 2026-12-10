@@ -1,0 +1,46 @@
+# Builds the mod and produces the Thunderstore upload zip in .\dist
+#
+# Usage (PowerShell, in this folder):
+#   .\build.ps1
+#   .\build.ps1 -GameDir "D:\SteamLibrary\steamapps\common\White Knuckle" -BepInExDir "C:\Users\you\AppData\Roaming\r2modmanPlus-local\WhiteKnuckle\profiles\Default\BepInEx"
+
+param(
+    [string]$GameDir = "C:\Program Files (x86)\Steam\steamapps\common\White Knuckle",
+    [string]$BepInExDir = ""
+)
+
+$ErrorActionPreference = "Stop"
+Set-Location $PSScriptRoot
+
+if ($BepInExDir -eq "") {
+    $BepInExDir = Join-Path $GameDir "BepInEx"
+    if (-not (Test-Path (Join-Path $BepInExDir "core\BepInEx.dll"))) {
+        $BepInExDir = Join-Path $env:APPDATA "Thunderstore Mod Manager\DataFolder\WhiteKnuckle\profiles\Default\BepInEx"
+    }
+}
+
+foreach ($f in @(
+    (Join-Path $GameDir "White Knuckle_Data\Managed\UnityEngine.AudioModule.dll"),
+    (Join-Path $BepInExDir "core\BepInEx.dll"),
+    (Join-Path $BepInExDir "core\0Harmony.dll"))) {
+    if (-not (Test-Path $f)) { throw "Not found: $f  (check -GameDir / -BepInExDir)" }
+}
+
+dotnet build QuieterPumpAJump.csproj -c Release "-p:GameDir=$GameDir" "-p:BepInExDir=$BepInExDir"
+if ($LASTEXITCODE -ne 0) { throw "Build failed" }
+
+$manifest = Get-Content thunderstore\manifest.json -Raw | ConvertFrom-Json
+$stage = Join-Path $PSScriptRoot "dist\stage"
+Remove-Item -Recurse -Force $stage -ErrorAction SilentlyContinue
+New-Item -ItemType Directory -Force $stage | Out-Null
+
+Copy-Item thunderstore\* $stage
+Copy-Item bin\Release\netstandard2.1\QuieterPumpAJump.dll $stage
+
+$zip = Join-Path $PSScriptRoot ("dist\" + $manifest.name + "-" + $manifest.version_number + ".zip")
+Remove-Item $zip -ErrorAction SilentlyContinue
+Compress-Archive -Path (Join-Path $stage "*") -DestinationPath $zip
+
+Write-Host ""
+Write-Host "Thunderstore package: $zip" -ForegroundColor Green
+Write-Host "For a quick local test, copy QuieterPumpAJump.dll into <profile>\BepInEx\plugins\"
