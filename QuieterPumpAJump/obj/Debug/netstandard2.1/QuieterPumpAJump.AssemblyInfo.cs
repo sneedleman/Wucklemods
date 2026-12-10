@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("QuieterPumpAJump")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.1.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.1.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.1.0+a9afd12311bab79973c092c3d9e699f9997498c6")]
 [assembly: System.Reflection.AssemblyProductAttribute("QuieterPumpAJump")]
 [assembly: System.Reflection.AssemblyTitleAttribute("QuieterPumpAJump")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.1.0.0")]

@@ -1,8 +1,0 @@
-C:\Users\aimwi\Downloads\QuieterSound-source\QuieterSound\bin\Release\netstandard2.1\QuieterSound.deps.json
-C:\Users\aimwi\Downloads\QuieterSound-source\QuieterSound\bin\Release\netstandard2.1\QuieterSound.dll
-C:\Users\aimwi\Downloads\QuieterSound-source\QuieterSound\obj\Release\netstandard2.1\QuieterSound.csproj.AssemblyReference.cache
-C:\Users\aimwi\Downloads\QuieterSound-source\QuieterSound\obj\Release\netstandard2.1\QuieterSound.GeneratedMSBuildEditorConfig.editorconfig
-C:\Users\aimwi\Downloads\QuieterSound-source\QuieterSound\obj\Release\netstandard2.1\QuieterSound.AssemblyInfoInputs.cache
-C:\Users\aimwi\Downloads\QuieterSound-source\QuieterSound\obj\Release\netstandard2.1\QuieterSound.AssemblyInfo.cs
-C:\Users\aimwi\Downloads\QuieterSound-source\QuieterSound\obj\Release\netstandard2.1\QuieterSound.csproj.CoreCompileInputs.cache
-C:\Users\aimwi\Downloads\QuieterSound-source\QuieterSound\obj\Release\netstandard2.1\QuieterSound.dll
