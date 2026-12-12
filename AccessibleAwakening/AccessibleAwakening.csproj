@@ -2,8 +2,8 @@
 
   <PropertyGroup>
     <TargetFramework>netstandard2.1</TargetFramework>
-    <AssemblyName>AccessibleAutoAwakening</AssemblyName>
-    <RootNamespace>AccessibleAutoAwakening</RootNamespace>
+    <AssemblyName>AccessibleAwakening</AssemblyName>
+    <RootNamespace>AccessibleAwakening</RootNamespace>
     <LangVersion>latest</LangVersion>
     <Version>0.1.0</Version>
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
@@ -35,6 +35,10 @@
     <!-- Game item/entity classes derive from ALINE types; without it you get CS0012. -->
     <Reference Include="ALINE">
       <HintPath>$(ManagedDir)\ALINE.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="DOTween">
+      <HintPath>$(ManagedDir)\DOTween.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="UnityEngine">

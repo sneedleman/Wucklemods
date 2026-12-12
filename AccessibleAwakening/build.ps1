@@ -11,7 +11,7 @@ param(
 
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
-$Name = "AccessibleAutoAwakening"
+$Name = "AccessibleAwakening"
 
 if ($BepInExDir -eq "") {
     $BepInExDir = Join-Path $GameDir "BepInEx"
